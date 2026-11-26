@@ -4,9 +4,13 @@ import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.echarts.ECharts
 import io.github.shijianjs.ktjs.echarts.EChartsInstance
 import io.github.shijianjs.ktjs.echarts.options.EChartsOption
+import io.github.shijianjs.ktjs.vaadin.theme.PageTheme
+import io.github.shijianjs.ktjs.vaadin.theme.pageTheme
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.js
+import web.cssom.MediaQuery
+import web.cssom.matchMedia
 import web.dom.document
 import web.events.Event
 import web.events.EventType
@@ -123,15 +127,16 @@ class ChartElement : CustomElementAdapter() {
         /**
          * Chart theme of the moment.
          *
-         * `theme="dark"` is explicit dark, `theme="light-dark"` follows the browser, and no attribute means
-         * light — the same three states the shell's theme menu writes. `prefers-color-scheme` has no typed
-         * counterpart in kotlin-browser, so that single query stays one JavaScript expression.
+         * [PageTheme.DARK] is explicit dark, [PageTheme.SYSTEM] follows the browser, and
+         * [PageTheme.LIGHT] is the plain light theme — the same three states the shell's theme menu
+         * writes. The `prefers-color-scheme` query goes through `web.cssom.matchMedia`, so the state
+         * is a typed value end to end.
          */
         private fun prefersDark(): Boolean =
-            when (document.documentElement.getAttribute("theme")) {
-                "dark" -> true
-                "light-dark" -> js("window.matchMedia('(prefers-color-scheme: dark)').matches") as Boolean
-                else -> false
+            when (document.documentElement.pageTheme) {
+                PageTheme.DARK -> true
+                PageTheme.SYSTEM -> matchMedia(MediaQuery("(prefers-color-scheme: dark)")).matches
+                PageTheme.LIGHT -> false
             }
     }
 }

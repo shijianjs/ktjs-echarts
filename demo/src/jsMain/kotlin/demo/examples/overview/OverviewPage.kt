@@ -15,7 +15,7 @@ import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.demo.page.Blocks.icon
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
@@ -110,7 +110,7 @@ internal class OverviewPage : DemoPage() {
         val index = SectionBlock.NAME { show() }
         binder.bind(index.heading) { it.indexHeading }
         binder.bind(index.hint) { it.indexHint }
-        index.body.append(row(search, counter.root), *buildIndex().toTypedArray())
+        index.body.append(Row.NAME { add(search, counter.root) }, *buildIndex().toTypedArray())
 
         addSheet(INDEX_SHEET)
         body.append(what.root, index.root)
@@ -125,7 +125,7 @@ internal class OverviewPage : DemoPage() {
             // The group's mark, the same the drawer draws: the heading and the drawer row are two
             // views of one section, so they carry one icon.
             val groupLabel = HtmlTagName.span { textContent = group.titleFor(currentLang) }
-            val groupTitle = row(icon(group.icon ?: ""), heading(3).apply { append(groupLabel) })
+            val groupTitle = Row.NAME { add(icon(group.icon ?: ""), heading(3).apply { append(groupLabel) }) }
             val list = Grid.NAME { show(240) }
             val groupCards = Catalog.entriesOf(group).map { entry ->
                 val card = card(entry)

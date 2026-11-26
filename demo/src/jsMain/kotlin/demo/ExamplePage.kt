@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
@@ -61,25 +61,25 @@ internal class ExamplePage : DemoPage() {
             is ExampleBody.Option -> {
                 val node = chart(example.option, example.height)
                 chartNode = node
-                chartSection.body.append(exampleBox(null, node))
+                chartSection.body.append(ExampleBox.NAME { add(node) })
                 example.json?.let { json -> jsonSection = buildJsonSection(json.json) }
             }
 
             is ExampleBody.Interactive -> {
                 val node = interactiveChart(example.height, example.setup)
                 chartNode = node
-                chartSection.body.append(exampleBox(null, node))
+                chartSection.body.append(ExampleBox.NAME { add(node) })
             }
 
             is ExampleBody.Model -> {
                 val node = jsonChart(example.json)
                 chartNode = node
-                chartSection.body.append(exampleBox(null, node))
+                chartSection.body.append(ExampleBox.NAME { add(node) })
                 modelSection = SectionBlock.NAME { show() }.also {
-                    it.body.append(exampleBox(null, codeText(example.kotlinSource)))
+                    it.body.append(ExampleBox.NAME { add(codeText(example.kotlinSource)) })
                 }
                 jsonSection = SectionBlock.NAME { show() }.also {
-                    it.body.append(exampleBox(null, codeText(example.json)))
+                    it.body.append(ExampleBox.NAME { add(codeText(example.json)) })
                 }
             }
 
@@ -114,7 +114,7 @@ internal class ExamplePage : DemoPage() {
         }
         demoSwitch.addEventListener(SwitchEvents.checkedChanged, onToggle)
         jsonSwitch = demoSwitch
-        section.body.append(exampleBox(null, demoSwitch, codeText(json)))
+        section.body.append(ExampleBox.NAME { add(demoSwitch, codeText(json)) })
         return section
     }
 

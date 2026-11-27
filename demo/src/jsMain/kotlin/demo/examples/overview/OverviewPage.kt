@@ -1,24 +1,18 @@
 package demo.examples.overview
 
+import demo.Catalog
 import demo.CatalogEntry
 import demo.ExampleBody
 import demo.Groups
 import demo.summaryFor
 import demo.titleFor
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
-import io.github.shijianjs.ktjs.demo.page.Blocks.icon
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Grid
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
+import io.github.shijianjs.ktjs.iconify.createDecorativeIcon
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.attributeSelector
 import io.github.shijianjs.ktjs.dom.css.dsl.child
@@ -29,26 +23,32 @@ import io.github.shijianjs.ktjs.dom.css.dsl.pseudo
 import io.github.shijianjs.ktjs.dom.css.dsl.pseudoClass
 import io.github.shijianjs.ktjs.dom.css.dsl.tag
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
 import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
 import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Color
-import web.cssom.CSSStyleSheet
 import web.cssom.Display
 import web.cssom.HtmlAttributes
 import web.cssom.None
 import web.cssom.number
+import web.cssom.px
 import web.dom.Node
 import web.events.Event
 import web.events.addEventListener
+import web.html.HTMLElement
 import web.html.HtmlTagName
-import demo.Catalog
 
 private val english: OverviewTexts = OverviewTexts(
+    i18nLang = Langs.EN,
     title = "Example overview",
     summary = "Every example of the official ECharts gallery, ported to Kotlin/JS one page at a time.",
     whatHeading = "What this is",
@@ -64,6 +64,7 @@ private val english: OverviewTexts = OverviewTexts(
 )
 
 private val chinese: OverviewTexts = OverviewTexts(
+    i18nLang = Langs.ZH_HANS,
     title = "示例总览",
     summary = "把 ECharts 官方示例逐个移植成 Kotlin/JS：每个图表都由 ktjs-echarts 的类型化 API 构造。",
     whatHeading = "这是什么",
@@ -90,8 +91,6 @@ private val NOT_HIDDEN = pseudo(pseudoClass("not"), attributeSelector(HtmlAttrib
  * `hidden` on the cards that are already in the DOM, and a language switch only rewrites their copy.
  */
 internal class OverviewPage : DemoPage() {
-    private val binder = Binder(overviewTexts)
-
     private val counter = Readout.NAME { show() }
 
     private val search = createTextField { clearButtonVisible = true }
@@ -100,16 +99,14 @@ internal class OverviewPage : DemoPage() {
 
     private val groups = mutableListOf<GroupSection>()
 
-    private var currentLang: Lang = Langs.EN
-
     init {
         val what = SectionBlock.NAME { show() }
-        binder.bind(what.heading) { it.whatHeading }
-        what.body.append(binder.bind(paragraph()) { it.whatBody })
+        overviewTexts.bind(what.heading) { it.whatHeading }
+        what.body.append(overviewTexts.bind(HtmlTagName.p()) { it.whatBody })
 
         val index = SectionBlock.NAME { show() }
-        binder.bind(index.heading) { it.indexHeading }
-        binder.bind(index.hint) { it.indexHint }
+        overviewTexts.bind(index.heading) { it.indexHeading }
+        overviewTexts.bind(index.hint) { it.indexHint }
         index.body.append(Row.NAME { add(search, counter.root) }, *buildIndex().toTypedArray())
 
         addSheet(INDEX_SHEET)
@@ -117,6 +114,19 @@ internal class OverviewPage : DemoPage() {
 
         val onInput: (Event) -> Unit = { filter() }
         search.addEventListener(TextFieldEvents.input, onInput)
+        overviewTexts {
+            setTitle(it.title)
+            setSummary(it.summary)
+            search.label = it.findLabel
+            search.placeholder = it.findPlaceholder
+            // Every card's copy comes from the catalog, not from this page's table: one place per page name.
+            cards.forEach { card ->
+                card.node.cardTitle = card.entry.titleFor(it.i18nLang)
+                card.summary.textContent = card.entry.summaryFor(it.i18nLang)
+            }
+            groups.forEach { section -> section.label.textContent = section.cards.first().entry.group.titleFor(it.i18nLang) }
+            filter()
+        }
     }
 
     private fun buildIndex(): List<Node> {
@@ -124,8 +134,8 @@ internal class OverviewPage : DemoPage() {
         Catalog.GROUPS.filter { group -> group != Groups.OVERVIEW }.forEach { group ->
             // The group's mark, the same the drawer draws: the heading and the drawer row are two
             // views of one section, so they carry one icon.
-            val groupLabel = HtmlTagName.span { textContent = group.titleFor(currentLang) }
-            val groupTitle = Row.NAME { add(icon(group.icon ?: ""), heading(3).apply { append(groupLabel) }) }
+            val groupLabel = HtmlTagName.span { textContent = group.titleFor(overviewTexts.current.i18nLang) }
+            val groupTitle = Row.NAME { add(groupIcon(group.icon ?: ""), HtmlTagName.h3().apply { append(groupLabel) }) }
             val list = Grid.NAME { show(240) }
             val groupCards = Catalog.entriesOf(group).map { entry ->
                 val card = card(entry)
@@ -141,6 +151,16 @@ internal class OverviewPage : DemoPage() {
     }
 
     /**
+     * The mark a group's heading carries — the same glyph the drawer draws for that group.
+     *
+     * Size is `font-size`: the element renders an `<svg width="1em">`, which is what the drawer's own
+     * row does, so a heading and an icon look like one line of text rather than two sizes.
+     */
+    private fun groupIcon(name: String): HTMLElement = createDecorativeIcon(name) {
+        inlineStyle.apply { fontSize = 18.px }
+    }
+
+    /**
      * One example entry: a plain `vaadin-card` inside the link that makes the entry navigable.
      *
      * The card is left exactly as the component draws itself — its own title slot, padding and typography
@@ -148,10 +168,10 @@ internal class OverviewPage : DemoPage() {
      * behaviour comes from the anchor rather than from a click handler.
      */
     private fun card(entry: CatalogEntry): Card {
-        val summary = HtmlTagName.div().apply { textContent = entry.summaryFor(currentLang) }
+        val summary = HtmlTagName.div().apply { textContent = entry.summaryFor(overviewTexts.current.i18nLang) }
         val node = createCard {
             addTheme(CardVariants.elevated)
-            cardTitle = entry.titleFor(currentLang)
+            cardTitle = entry.titleFor(overviewTexts.current.i18nLang)
             titleHeadingLevel = 4.0
             append(summary)
         }
@@ -168,7 +188,7 @@ internal class OverviewPage : DemoPage() {
         val needle = search.value.trim().lowercase()
         cards.forEach { card ->
             val matches = needle.isEmpty() ||
-                card.entry.titleFor(currentLang).lowercase().contains(needle) ||
+                card.entry.titleFor(overviewTexts.current.i18nLang).lowercase().contains(needle) ||
                 card.entry.id.contains(needle)
             card.link.toggleAttribute("hidden", !matches)
         }
@@ -176,26 +196,7 @@ internal class OverviewPage : DemoPage() {
             section.title.toggleAttribute("hidden", section.cards.none { !it.link.hasAttribute("hidden") })
         }
         val visible = cards.count { !it.link.hasAttribute("hidden") }
-        counter.set(overviewTexts[currentLang].showing(visible, cards.size))
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = overviewTexts[lang]
-        this.currentLang = lang
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-
-        search.label = current.findLabel
-        search.placeholder = current.findPlaceholder
-
-        // Every card's copy comes from the catalog, not from this page's table: one place per page name.
-        cards.forEach { card ->
-            card.node.cardTitle = card.entry.titleFor(currentLang)
-            card.summary.textContent = card.entry.summaryFor(currentLang)
-        }
-        groups.forEach { section -> section.label.textContent = section.cards.first().entry.group.titleFor(currentLang) }
-        filter()
+        counter.set(overviewTexts.current.showing(visible, cards.size))
     }
 
     companion object : OverviewPageDefaultReference() {
@@ -220,10 +221,7 @@ internal class OverviewPage : DemoPage() {
                 officialUrl = null,
             )
 
-        private val overviewTexts: Translations<OverviewTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val overviewTexts: Translations<OverviewTexts> = Translations(english, chinese)
         /**
          * What the index needs from the wrapper: an `<a>` around a card must stop painting text the way a link
          * paints it, and must pass the row's height through to the card inside it.

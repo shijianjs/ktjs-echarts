@@ -6,20 +6,22 @@ import demo.ui.interactiveChart
 import demo.ui.jsonChart
 import demo.ui.jsonInput
 import demo.ui.optionInput
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import web.events.Event
 import web.events.addEventListener
 import web.html.HTMLAnchorElement
+import web.html.HtmlTagName
 
 /**
  * One page of the gallery: the frame every ported example shares.
@@ -30,7 +32,8 @@ import web.html.HTMLAnchorElement
  *
  * The page is a custom element like every other page of the site, and the catalog entry it shows is what
  * the router hands it: [show] is the element's one property, the same way a component takes its props.
- * [applyTranslation] is the only place strings change.
+ * The catalog's wording is per language, so the frame is rewritten from it whenever the site's language
+ * changes — no rebuild, only the copy.
  */
 internal class ExamplePage : DemoPage() {
     private val chartSection: SectionBlock = SectionBlock.NAME { show() }
@@ -76,10 +79,10 @@ internal class ExamplePage : DemoPage() {
                 chartNode = node
                 chartSection.body.append(ExampleBox.NAME { add(node) })
                 modelSection = SectionBlock.NAME { show() }.also {
-                    it.body.append(ExampleBox.NAME { add(codeText(example.kotlinSource)) })
+                    it.body.append(ExampleBox.NAME { add(HtmlTagName.code { ink(); textContent = example.kotlinSource }) })
                 }
                 jsonSection = SectionBlock.NAME { show() }.also {
-                    it.body.append(ExampleBox.NAME { add(codeText(example.json)) })
+                    it.body.append(ExampleBox.NAME { add(HtmlTagName.code { ink(); textContent = example.json }) })
                 }
             }
 
@@ -89,11 +92,14 @@ internal class ExamplePage : DemoPage() {
         body.append(chartSection.root)
         modelSection?.let { body.append(it.root) }
         jsonSection?.let { body.append(it.root) }
+
+        // The frame is now built, so the catalog's wording for the current language can land on it.
+        applyCopy(siteTexts.current.i18nLang)
     }
 
     /** One link of the page's link row, opened in a new tab. */
     private fun pageLink(url: String): HTMLAnchorElement =
-        anchor("", url, external = true).also { addLink(it) }
+        HtmlTagName.a { textContent = ""; href = url; opensInNewTab() }.also { addLink(it) }
 
     /**
      * The JSON card: the switch that decides what the chart consumes, and the JSON itself.
@@ -114,11 +120,20 @@ internal class ExamplePage : DemoPage() {
         }
         demoSwitch.addEventListener(SwitchEvents.checkedChanged, onToggle)
         jsonSwitch = demoSwitch
-        section.body.append(ExampleBox.NAME { add(demoSwitch, codeText(json)) })
+        section.body.append(ExampleBox.NAME { add(demoSwitch, HtmlTagName.code { ink(); textContent = json }) })
         return section
     }
 
-    override fun applyTranslation(lang: Lang) {
+    /**
+     * This page's strings are the catalog entry's, and the catalog keeps one wording per language: the
+     * page therefore reads them for the language the shell is in, at mount and again on every switch.
+     */
+    init {
+        siteTexts { applyCopy(it.i18nLang) }
+    }
+
+    /** Writes the catalog's wording for [lang] into the frame. Called on mount and on a language switch. */
+    private fun applyCopy(lang: Lang) {
         val current = entry ?: return
         val zh = lang == Langs.ZH_HANS
         setTitle(if (zh) current.titleZh else current.titleEn)

@@ -1,10 +1,9 @@
 package demo
 
 import demo.Catalog
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /**
  * The layout's strings, one object per language.
@@ -19,6 +18,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
  */
 private val englishSite: SiteTexts by lazy {
     SiteTexts(
+        i18nLang = Langs.EN,
         siteTitle = "ktjs-echarts",
         langLabel = "English",
         languageLabel = "Language",
@@ -37,6 +37,7 @@ private val englishSite: SiteTexts by lazy {
 
 private val chineseSite: SiteTexts by lazy {
     SiteTexts(
+        i18nLang = Langs.ZH_HANS,
         siteTitle = "ktjs-echarts",
         langLabel = "中文",
         languageLabel = "语言",
@@ -55,8 +56,5 @@ private val chineseSite: SiteTexts by lazy {
 
 /** The layout's strings, one entry per registered language. */
 val siteTexts: Translations<SiteTexts> by lazy {
-    texts(
-        Langs.EN to englishSite,
-        Langs.ZH_HANS to chineseSite,
-    )
+    Translations(englishSite, chineseSite)
 }

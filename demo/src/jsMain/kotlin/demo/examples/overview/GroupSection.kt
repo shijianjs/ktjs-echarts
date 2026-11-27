@@ -1,6 +1,5 @@
 package demo.examples.overview
 
-import io.github.shijianjs.ktjs.demo.page.Blocks.heading
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.element.invoke
 import web.html.HTMLElement

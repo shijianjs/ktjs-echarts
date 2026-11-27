@@ -15,9 +15,9 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import web.events.Event
 import web.events.addEventListener
 import web.html.HTMLAnchorElement
@@ -109,7 +109,7 @@ internal class ExamplePage : DemoPage() {
      */
     private fun buildJsonSection(json: String): SectionBlock {
         val section = SectionBlock.NAME { show() }
-        val demoSwitch = createSwitch()
+        val demoSwitch = VaadinTagName.switch()
         val onToggle: (Event) -> Unit = {
             val node = chartNode
             val example = entry?.body as? ExampleBody.Option

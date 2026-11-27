@@ -11,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.hiddenAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.iconify.createDecorativeIcon
 import io.github.shijianjs.ktjs.dom.css.cssSheet
@@ -29,9 +30,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
-import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.textfield.TextFieldEvents
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
@@ -93,7 +92,7 @@ private val NOT_HIDDEN = pseudo(pseudoClass("not"), attributeSelector(HtmlAttrib
 internal class OverviewPage : DemoPage() {
     private val counter = Readout.NAME { show() }
 
-    private val search = createTextField { clearButtonVisible = true }
+    private val search = VaadinTagName.textField { clearButtonVisible = true }
 
     private val cards = mutableListOf<Card>()
 
@@ -169,7 +168,7 @@ internal class OverviewPage : DemoPage() {
      */
     private fun card(entry: CatalogEntry): Card {
         val summary = HtmlTagName.div().apply { textContent = entry.summaryFor(overviewTexts.current.i18nLang) }
-        val node = createCard {
+        val node = VaadinTagName.card {
             addTheme(CardVariants.elevated)
             cardTitle = entry.titleFor(overviewTexts.current.i18nLang)
             titleHeadingLevel = 4.0
@@ -190,10 +189,10 @@ internal class OverviewPage : DemoPage() {
             val matches = needle.isEmpty() ||
                 card.entry.titleFor(overviewTexts.current.i18nLang).lowercase().contains(needle) ||
                 card.entry.id.contains(needle)
-            card.link.toggleAttribute("hidden", !matches)
+            card.link.hiddenAttr.value = !matches
         }
         groups.forEach { section ->
-            section.title.toggleAttribute("hidden", section.cards.none { !it.link.hasAttribute("hidden") })
+            section.title.hiddenAttr.value = section.cards.none { !it.link.hasAttribute("hidden") }
         }
         val visible = cards.count { !it.link.hasAttribute("hidden") }
         counter.set(overviewTexts.current.showing(visible, cards.size))

@@ -101,12 +101,12 @@ internal class OverviewPage : DemoPage() {
 
     init {
         val what = SectionBlock.NAME { show() }
-        overviewTexts.bind(what.heading) { it.whatHeading }
-        what.body.append(overviewTexts.bind(HtmlTagName.p()) { it.whatBody })
+        overviewTexts.bind(what.heading) { textContent = it.whatHeading }
+        what.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.whatBody })
 
         val index = SectionBlock.NAME { show() }
-        overviewTexts.bind(index.heading) { it.indexHeading }
-        overviewTexts.bind(index.hint) { it.indexHint }
+        overviewTexts.bind(index.heading) { textContent = it.indexHeading }
+        overviewTexts.bind(index.hint) { textContent = it.indexHint }
         index.body.append(Row.NAME { add(search, counter.root) }, *buildIndex().toTypedArray())
 
         addSheet(INDEX_SHEET)

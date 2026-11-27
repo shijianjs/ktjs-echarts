@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.marker.dataRouteAttr
-import io.github.shijianjs.ktjs.dom.element.Hidden
+import io.github.shijianjs.ktjs.dom.element.hidden
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.iconify.createDecorativeIcon
 import io.github.shijianjs.ktjs.dom.css.cssSheet
@@ -190,10 +190,10 @@ internal class OverviewPage : DemoPage() {
             val matches = needle.isEmpty() ||
                 card.entry.titleFor(overviewTexts.current.i18nLang).lowercase().contains(needle) ||
                 card.entry.id.contains(needle)
-            card.link.hidden = Hidden(!matches)
+            card.link.hidden = hidden(!matches)
         }
         groups.forEach { section ->
-            section.title.hidden = Hidden(section.cards.none { !it.link.hasAttribute("hidden") })
+            section.title.hidden = hidden(section.cards.none { !it.link.hasAttribute("hidden") })
         }
         val visible = cards.count { !it.link.hasAttribute("hidden") }
         counter.set(overviewTexts.current.showing(visible, cards.size))

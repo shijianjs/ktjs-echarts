@@ -94,7 +94,7 @@ internal class ExamplePage : DemoPage() {
         jsonSection?.let { body.append(it.root) }
 
         // The frame is now built, so the catalog's wording for the current language can land on it.
-        applyCopy(siteTexts.current.i18nLang)
+        applyCopy(SiteTexts.translations.current.i18nLang)
     }
 
     /** One link of the page's link row, opened in a new tab. */
@@ -129,7 +129,7 @@ internal class ExamplePage : DemoPage() {
      * page therefore reads them for the language the shell is in, at mount and again on every switch.
      */
     init {
-        siteTexts { applyCopy(it.i18nLang) }
+        SiteTexts.translations { applyCopy(it.i18nLang) }
     }
 
     /** Writes the catalog's wording for [lang] into the frame. Called on mount and on a language switch. */

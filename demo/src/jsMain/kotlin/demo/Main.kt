@@ -40,10 +40,10 @@ fun main() {
 
     layout.mount(
         LayoutConfig(
-            menu = siteMenu(),
+            menu = SiteMenu.menu,
             language = language,
             theme = theme,
-            texts = siteTexts,
+            texts = SiteTexts.translations,
             siteVersion = Site.VERSION,
             docsUrl = Site.DOCS_URL,
             apiUrl = Site.API_URL,

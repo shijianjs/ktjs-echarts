@@ -50,7 +50,7 @@ jobs:
       # 45-minute timeout. What this project ships is JS / Wasm / JVM, so the native test binary is
       # the one thing worth dropping from CI; the native sources still compile through `klib`.
       - name: Build and test
-        run: ./gradlew build --stacktrace -x :demo:e2eTest -x :kmp-echarts-json:linuxX64Test
+        run: ./gradlew build --stacktrace -x :demo:e2eTest -x :kmp-echarts-json:linuxX64Test -x :kmp-echarts-json:mingwX64Test
 
       # Validates the demo bundle and the Dokka reference that the Pages workflow deploys.
       - name: Assemble Pages site

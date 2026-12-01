@@ -18,8 +18,7 @@ import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchElement
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import web.events.Event
-import web.events.addEventListener
+import web.events.addEventHandler
 import web.html.HTMLAnchorElement
 import web.html.HtmlTagName
 
@@ -110,7 +109,7 @@ internal class ExamplePage : DemoPage() {
     private fun buildJsonSection(json: String): SectionBlock {
         val section = SectionBlock.NAME { show() }
         val demoSwitch = VaadinTagName.switch()
-        val onToggle: (Event) -> Unit = {
+        demoSwitch.addEventHandler(SwitchEvents.checkedChanged) {
             val node = chartNode
             val example = entry?.body as? ExampleBody.Option
             val builder = example?.json
@@ -118,7 +117,6 @@ internal class ExamplePage : DemoPage() {
                 node.reload(if (demoSwitch.checked) jsonInput(builder.json) else optionInput(example.option))
             }
         }
-        demoSwitch.addEventListener(SwitchEvents.checkedChanged, onToggle)
         jsonSwitch = demoSwitch
         section.body.append(ExampleBox.NAME { add(demoSwitch, HtmlTagName.code { ink(); textContent = json }) })
         return section

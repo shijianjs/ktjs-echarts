@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.echarts.options.CallbackDataParams
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
 import web.cssom.FontWeight
+import web.cssom.Normal
 import web.html.HTMLCanvasElement
 import web.html.HTMLImageElement
 import web.html.HTMLVideoElement
@@ -156,7 +157,7 @@ fun ZRFontWeight(value: Double): ZRFontWeight = value.unsafeCast<ZRFontWeight>()
  */
 object ZRFontWeights {
     /** `"normal"`. */
-    inline val normal: ZRFontWeight get() = ZRFontWeight(FontWeight.normal)
+    inline val normal: ZRFontWeight get() = ZRFontWeight(Normal.normal)
 
     /** `"bold"`. */
     inline val bold: ZRFontWeight get() = ZRFontWeight(FontWeight.bold)

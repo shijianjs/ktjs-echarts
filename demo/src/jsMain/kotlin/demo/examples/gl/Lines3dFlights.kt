@@ -10,7 +10,6 @@ import io.github.shijianjs.ktjs.echarts.gl.EChartsGlActions
 import js.objects.unsafeJso
 import kotlin.js.unsafeCast
 import web.events.Event
-import web.events.removeEventListener
 import web.window.window
 import demo.examples.Category
 import demo.examples.lines.FlightsData
@@ -43,8 +42,7 @@ internal class Lines3dFlights {
                                 )
                             }
                         }
-                        window.listen(KEYDOWN, toggleEffect)
-                        holder.onUnmount { window.removeEventListener(KEYDOWN, toggleEffect) }
+                        holder.onUnmount(window.listen(KEYDOWN, toggleEffect))
                     }
                 }
     }

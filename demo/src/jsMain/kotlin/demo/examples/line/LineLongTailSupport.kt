@@ -13,7 +13,7 @@ import kotlin.math.pow
 import kotlin.math.round
 import kotlin.math.sin
 import kotlin.math.sqrt
-import web.cssom.FontWeight
+import web.cssom.Normal
 import io.github.shijianjs.ktjs.zrender.ZRColor
 import io.github.shijianjs.ktjs.zrender.ZRFontWeight
 import io.github.shijianjs.ktjs.zrender.ZRShapeProps
@@ -435,7 +435,7 @@ internal fun easingCell(easing: Easing, index: Int, columns: Int, rows: Int): Ea
                 textStyle =
                     unsafeJso<LabelOption> {
                         fontSize = StringOrDouble(12.0)
-                        fontWeight = ZRFontWeight(FontWeight.normal)
+                        fontWeight = ZRFontWeight(Normal.normal)
                     }
             },
     )

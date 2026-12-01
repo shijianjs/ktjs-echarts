@@ -15,8 +15,16 @@ dokka = "2.3.0"
 detekt = "2.0.0-alpha.6"
 maven-publish = "0.37.0"
 
-# JetBrains Kotlin/JS type wrappers.
+# JetBrains Kotlin/JS type wrappers. 2026.11.5 is not usable yet: its `kotlin-cssom-core` drops
+# `web.cssom.CustomProperties`, which every published `kotlin-csstype` still implements a supertype
+# of, and no `kotlin-csstype` for 2026.11.5 exists on Central. Stay on the newest version whose
+# whole set is published.
 kotlin-wrappers = "2026.11.4"
+
+# `kotlin-csstype` is generated from the CSS type definitions and published under its own ref, so
+# it does not follow `kotlin-wrappers` automatically; without this pin the sibling klibs pull in an
+# older one and its `PropertiesBuilder` no longer matches `kotlin-cssom-core`.
+kotlin-wrappers-csstype = "2026.11.4-3.2.4"
 
 # Test stack: the browser suite plus the Playwright end-to-end demo suite (JUnit 5
 # with Hutool's static server); `junit-pioneer` carries the in-memory filesystem the
@@ -55,6 +63,7 @@ webpack = "5.108.1"
 [libraries]
 # The public surface exposes kotlin-browser types, so modules declare it as `api`.
 kotlin-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlin-wrappers" }
+kotlin-csstype = { module = "org.jetbrains.kotlin-wrappers:kotlin-csstype", version.ref = "kotlin-wrappers-csstype" }
 
 playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
 hutool-all = { module = "cn.hutool:hutool-all", version.ref = "hutool" }

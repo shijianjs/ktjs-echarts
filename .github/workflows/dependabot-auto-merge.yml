@@ -47,8 +47,14 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
 
+      # CI uploads this artifact only when Dependabot itself triggered the run, because a lock file
+      # refreshed there has to travel back to the branch. A run started by a push from a person
+      # (advancing a Dependabot PR by hand) uploads nothing — that branch already carries the lock
+      # the run verified through `kotlinStorePackageLock` — so the missing artifact must not block
+      # the merge below.
       - name: Download lock file validated by CI
         if: steps.pr.outputs.number
+        continue-on-error: true
         uses: actions/download-artifact@v8
         with:
           name: npm-lock

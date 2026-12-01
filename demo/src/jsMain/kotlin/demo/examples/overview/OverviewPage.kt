@@ -42,8 +42,7 @@ import web.cssom.None
 import web.cssom.number
 import web.cssom.px
 import web.dom.Node
-import web.events.Event
-import web.events.addEventListener
+import web.events.addEventHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
 
@@ -112,8 +111,7 @@ internal class OverviewPage : DemoPage() {
         addSheet(INDEX_SHEET)
         body.append(what.root, index.root)
 
-        val onInput: (Event) -> Unit = { filter() }
-        search.addEventListener(TextFieldEvents.input, onInput)
+        search.addEventHandler(TextFieldEvents.input) { filter() }
         overviewTexts {
             setTitle(it.title)
             setSummary(it.summary)

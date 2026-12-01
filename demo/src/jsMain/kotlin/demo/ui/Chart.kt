@@ -14,8 +14,7 @@ import web.cssom.matchMedia
 import web.dom.document
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
-import web.events.removeEventListener
+import web.events.addEventHandler
 import web.mutation.MutationObserver
 import web.mutation.MutationObserverInit
 import web.window.window
@@ -47,11 +46,8 @@ class ChartElement : CustomElementAdapter() {
 
     private var themeObserver: MutationObserver? = null
 
-    /** Window resize handler, kept in a field so it can be unregistered again. */
-    private val onWindowResize: (Event) -> Unit = {
-        instance?.resize()
-        holder?.resize()
-    }
+    /** Unsubscribes the window resize handler; `null` while the element is disconnected. */
+    private var stopWindowResize: (() -> Unit)? = null
 
     override fun connectedCallback() {
         // A custom element is `display: inline` by default, which gives the container no box for
@@ -62,11 +58,16 @@ class ChartElement : CustomElementAdapter() {
         style.minHeight = "240px"
         mount()
         watchTheme()
-        window.addEventListener(RESIZE, onWindowResize)
+        stopWindowResize =
+            window.addEventHandler(RESIZE) {
+                instance?.resize()
+                holder?.resize()
+            }
     }
 
     override fun disconnectedCallback() {
-        window.removeEventListener(RESIZE, onWindowResize)
+        stopWindowResize?.invoke()
+        stopWindowResize = null
         themeObserver?.disconnect()
         themeObserver = null
         unmount()

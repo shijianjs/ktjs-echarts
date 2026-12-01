@@ -138,6 +138,16 @@ wrapper 的目标是让上游 npm 包暴露的公开 API 在 Kotlin/JS 侧都能
 两套类型运行时指向同一个对象，但编译器不视为同一类型；wrapper 的公开 API 一旦用 `org.w3c.dom.*`，
 kotlin-browser 项目就无法直接使用。
 
+- 事件订阅只用 `web.events.addEventHandler(type) { … }`：它返回取消订阅的 `() -> Unit`，绑定生命周期时把这个
+  返回值交给 `holder.onUnmount(...)`，不要再自己存监听器去 `removeEventListener`。`addEventListener` /
+  `removeEventListener` 扩展从 kotlin-wrappers `2026.11.4` 起是 `internal`，`EventTargetLike` 上的同名成员也
+  一并隐藏（`Events.kt` 的 `listen` 就是这层薄封装，接收者必须写 `EventTarget`，`EventTargetLike` 不行）。
+- `kotlin-csstype` 有独立版本号（`2026.11.4-3.2.4` 这种），不跟 `kotlin-wrappers` 同步发布，所以 catalog 里
+  单独一条 ref 并显式声明依赖；只靠兄弟 klib 传递会解析到旧版，`csstype.PropertiesBuilder` 的父类型
+  `web.cssom.CustomProperties` 就对不上，报 "Cannot access ... which is a supertype of"。
+- 暂时不要越过 `2026.11.5`：它的 `kotlin-cssom-core` 删掉了 `web.cssom.CustomProperties`，而 Central 上还没有
+  配套的 `kotlin-csstype`，整个 `csstype` 类型体系都会编译失败。等上游发布配套的 csstype 再升。
+
 `build` / `check` 会执行 Detekt 的 `ForbiddenImport` 规则：根脚本为所有子模块应用 `dev.detekt` 并分析
 `src`，根目录 `detekt.yml` 禁止 `org.w3c.dom.*` 与 `kotlinx.browser.*`。新增模块无需单独配置。该规则
 只拦截 import，代码里直接写全限定名（如 `kotlinx.browser.window`）不会被发现。

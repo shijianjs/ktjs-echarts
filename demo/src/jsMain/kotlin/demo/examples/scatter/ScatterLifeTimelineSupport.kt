@@ -6,7 +6,7 @@ import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
 import kotlin.math.sqrt
-import web.cssom.FontWeight
+import web.cssom.Normal
 import io.github.shijianjs.ktjs.zrender.ZRFontWeight
 import demo.examples.gauge.center
 import demo.examples.gl.square
@@ -123,7 +123,7 @@ internal fun lifeTimelineOption(table: LifeTimelineTable): EChartsOption {
                             top = StringOrDouble(10.0)
                             textStyle =
                                 unsafeJso<TextStyleOption> {
-                                    fontWeight = ZRFontWeight(FontWeight.normal)
+                                    fontWeight = ZRFontWeight(Normal.normal)
                                     fontSize = StringOrDouble(20.0)
                                 }
                         },

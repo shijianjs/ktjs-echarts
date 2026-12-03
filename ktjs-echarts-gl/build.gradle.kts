@@ -33,7 +33,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("echarts-gl", upstreamVersion))
+            npm("echarts-gl", upstreamVersion)
 
             // The GL chart and component types extend EChartsOption / SeriesOption and reuse the
             // option types of the echarts package; consumers need both on the classpath.

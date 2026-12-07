@@ -90,9 +90,6 @@ kotlin {
 
         jsMain.dependencies {
             implementation(libs.kotlin.browser)
-            // `csstype.Properties` is what the overview page writes inline styles with; declaring it
-            // is also what keeps the version in step with `kotlin-cssom-core` (see the catalog).
-            implementation(libs.kotlin.csstype)
             // Wrapper modules used by the demo.
             implementation(project(":ktjs-echarts"))
             implementation(project(":ktjs-echarts-gl"))

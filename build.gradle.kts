@@ -13,7 +13,7 @@ plugins {
     // Runs `ktjs-dom-kit-ksp` over a module's elements. `apply false`: only the module that
     // defines custom elements applies it, and the processor arrives as a dependency.
     alias(libs.plugins.ksp) apply false
-    kotlin("plugin.serialization") version "2.4.21" apply false
+    kotlin("plugin.serialization") version "2.5.0" apply false
     alias(libs.plugins.maven.publish) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.dokka)

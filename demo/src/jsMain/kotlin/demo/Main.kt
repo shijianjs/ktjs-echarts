@@ -48,7 +48,7 @@ fun main() {
             docsUrl = Site.DOCS_URL,
             apiUrl = Site.API_URL,
             sourceUrl = Site.SOURCE_URL,
-            logoSrc = "img/ktjs-echarts-logo.png",
+            logoSrc = "img/ktjs-echarts-logo.svg",
         ),
     )
 }

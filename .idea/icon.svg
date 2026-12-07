@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-echarts logo">
+  <title>ktjs-echarts logo</title>
+  <defs>
+    <linearGradient id="upright" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00e9f5"/>
+      <stop offset=".37" stop-color="#00bce9"/>
+      <stop offset=".7" stop-color="#0754ff"/>
+      <stop offset="1" stop-color="#0014c9"/>
+    </linearGradient>
+    <linearGradient id="uprightShine" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c7ffff"/>
+      <stop offset="1" stop-color="#00cfff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="smallBar" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#00e9ff"/>
+      <stop offset=".45" stop-color="#00b6f9"/>
+      <stop offset="1" stop-color="#0649ed"/>
+    </linearGradient>
+    <linearGradient id="tallBar" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#d9b0ff"/>
+      <stop offset=".4" stop-color="#a16aff"/>
+      <stop offset="1" stop-color="#5932e8"/>
+    </linearGradient>
+    <linearGradient id="tallBarEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0d9ff"/>
+      <stop offset="1" stop-color="#a35aff"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00e8ff"/>
+      <stop offset=".5" stop-color="#00a9f6"/>
+      <stop offset="1" stop-color="#174bea"/>
+    </linearGradient>
+    <linearGradient id="topBarEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d5ffff"/>
+      <stop offset="1" stop-color="#00c5ff"/>
+    </linearGradient>
+    <linearGradient id="lowerBar" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00d8ff"/>
+      <stop offset=".5" stop-color="#0097ff"/>
+      <stop offset="1" stop-color="#0039e8"/>
+    </linearGradient>
+    <linearGradient id="lowerBarEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00c7ff"/>
+      <stop offset="1" stop-color="#0071ff"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00f1e6"/>
+      <stop offset=".4" stop-color="#0081ff"/>
+      <stop offset="1" stop-color="#0016d9"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5b85f8"/>
+      <stop offset=".32" stop-color="#b4e7ff"/>
+      <stop offset=".7" stop-color="#e5f8ff"/>
+      <stop offset="1" stop-color="#eefbff"/>
+    </linearGradient>
+    <linearGradient id="panelRim" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0063f6"/>
+      <stop offset=".5" stop-color="#00b5ff"/>
+      <stop offset="1" stop-color="#0030d9"/>
+    </linearGradient>
+    <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#00b8ff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#00cfff" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#00c6ff"/>
+      <stop offset="1" stop-color="#0070e9"/>
+    </linearGradient>
+    <linearGradient id="areaLight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b5faff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c4ffff" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="diagonal" gradientUnits="userSpaceOnUse" x1="128" y1="836" x2="620" y2="188">
+      <stop stop-color="#8000ff"/>
+      <stop offset=".16" stop-color="#c13aff"/>
+      <stop offset=".36" stop-color="#e65cef"/>
+      <stop offset=".56" stop-color="#ff7eaf"/>
+      <stop offset=".78" stop-color="#ffb22b"/>
+      <stop offset="1" stop-color="#ffe600"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="164" y1="836" x2="620" y2="224">
+      <stop stop-color="#d4b5ff"/>
+      <stop offset=".4" stop-color="#ffc5f5"/>
+      <stop offset="1" stop-color="#fffbc0"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0064ff"/>
+      <stop offset=".47" stop-color="#00c7fa"/>
+      <stop offset="1" stop-color="#00f0e8"/>
+    </linearGradient>
+    <linearGradient id="flapEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00dfff"/>
+      <stop offset="1" stop-color="#0058ed"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffb4e2"/>
+      <stop offset="1" stop-color="#ff3b89"/>
+    </linearGradient>
+    <linearGradient id="smallButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a3ff9b"/>
+      <stop offset="1" stop-color="#00d7b8"/>
+    </linearGradient>
+    <linearGradient id="yellowButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff73c"/>
+      <stop offset="1" stop-color="#ffb800"/>
+    </linearGradient>
+    <linearGradient id="redButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffb6eb"/>
+      <stop offset="1" stop-color="#ff3b77"/>
+    </linearGradient>
+    <linearGradient id="greenButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b2ff9c"/>
+      <stop offset="1" stop-color="#00d5b8"/>
+    </linearGradient>
+    <linearGradient id="chartBar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e9a7ff"/>
+      <stop offset=".45" stop-color="#b04aff"/>
+      <stop offset="1" stop-color="#6500f4"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffed00"/>
+      <stop offset=".45" stop-color="#ffb900"/>
+      <stop offset="1" stop-color="#ff6200"/>
+    </linearGradient>
+    <linearGradient id="barLight" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dialShadow">
+      <stop stop-color="#0048d7" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0048d7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dialFace" cx=".65" cy=".2" r=".9">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#f9ffff"/>
+    </radialGradient>
+    <clipPath id="panelClip">
+      <path d="M584 336H900Q960 336 960 396V696Q960 764 896 764H588Q528 764 528 700V392Q528 336 584 336Z"/>
+    </clipPath>
+    <g id="graphDot">
+      <circle r="19" fill="#00b9ff" stroke="#0087ff" stroke-width="5"/>
+      <circle cx="-2" cy="-3" r="12" fill="#f2ffff"/>
+    </g>
+  </defs>
+
+  <g id="background">
+  </g>
+
+  <g id="upper-coin">
+    <path d="M828 76C756 76 700 132 700 204 700 232 708 256 728 276L824 276Z" fill="url(#upright)" stroke="#0060ff" stroke-width="8"/>
+    <path d="M820 84C760 88 712 136 712 200 712 220 716 236 724 248L720 200C720 144 764 100 820 96Z" fill="url(#uprightBarEdge)"/>
+    <path d="M716 176C724 128 764 92 816 88" fill="none" stroke="#7cffff" stroke-width="6"/>
+    <path d="M828 76C900 76 956 132 956 204H828Z" fill="#ffc000" stroke="#ff6500" stroke-width="6"/>
+    <path d="M836 84C896 88 940 132 948 192H936C924 140 888 104 836 96Z" fill="#ffe51a"/>
+    <path d="M828 76C900 76 956 132 956 204H828Z" fill="none" stroke="#ff6500" stroke-width="6"/>
+    <circle cx="828" cy="204" r="48" fill="url(#dialFace)" stroke="#0058ff" stroke-width="11"/>
+    <path d="M784 204C784 176 804 156 828 156" fill="none" stroke="#c6ffff" stroke-width="4"/>
+    <path d="M876 204H956C956 232 944 256 924 272H840C860 256 872 232 876 204Z" fill="url(#smallButton)" stroke="#ff3a9c" stroke-width="6"/>
+    <path d="M880 208H948" fill="none" stroke="#ffd3f6" stroke-width="6"/>
+    <path d="M844 260H920" fill="none" stroke="#ffa1e8" stroke-width="6"/>
+  </g>
+
+  <g id="upright-support">
+    <path d="M88 528V328C88 240 156 172 240 172 308 168 364 212 364 272V780H200C132 780 88 740 88 676Z" fill="url(#upright)" stroke="#0059ff" stroke-width="8"/>
+    <path d="M100 520V328C100 248 160 184 240 180 272 180 300 188 320 204 276 180 232 188 196 204 140 232 108 280 108 340V516Z" fill="url(#uprightShine)"/>
+    <path d="M88 528V328C88 244 156 172 240 172 288 168 332 192 352 228" fill="none" stroke="#9affff" stroke-width="6"/>
+    <path d="M360 264H448V332H360Z" fill="url(#topBar)" stroke="#0067ff" stroke-width="6"/>
+    <path d="M368 272H440" fill="none" stroke="#d5ffff" stroke-width="6"/>
+    <path d="M128 720 204 668 348 832H196C160 832 136 820 120 796Z" fill="#0023d6"/>
+    <path d="M132 724 204 676 336 824H196C160 824 144 808 136 792Z" fill="#0044f9"/>
+    <path d="M136 796C152 824 180 832 212 832H340" fill="none" stroke="#00b9ff" stroke-width="6"/>
+  </g>
+
+  <g id="main-panel">
+    <path d="M580 260H900C944 260 968 288 968 332V700C968 752 936 784 888 784H584C532 784 504 752 504 700V332C504 284 532 260 580 260Z" fill="url(#frame)" stroke="#0033e9" stroke-width="8"/>
+    <path d="M588 268H896C936 268 960 292 960 332V700C960 740 932 772 888 772H588C540 772 512 744 512 700V336C512 292 540 268 588 268Z" fill="#00bdfa"/>
+    <path d="M584 328H900C940 328 968 352 968 396V696C968 748 940 780 888 780H588C532 780 504 748 504 696V392C504 348 532 328 584 328Z" fill="url(#panelRim)"/>
+    <path d="M584 336H900Q960 336 960 396V696Q960 764 896 764H588Q528 764 528 700V392Q528 336 584 336Z" fill="url(#panel)"/>
+    <path d="M584 340H896Q952 340 956 392" fill="none" stroke="#e6ffff" stroke-width="6" opacity=".9"/>
+    <path d="M536 696Q536 756 592 756H892Q948 756 952 700" fill="none" stroke="#8ae3ff" stroke-width="6"/>
+  </g>
+
+  <g id="panel-data-chart" clip-path="url(#panelClip)">
+    <path d="M524 564 636 464 740 496 860 412 936 468V564L860 496 740 580 636 544 524 644Z" fill="url(#chartFill)"/>
+    <path d="M524 604 636 504 740 536 860 452 936 508V564L860 496 740 580 636 544 524 644Z" fill="url(#chartLight)"/>
+    <path d="M528 632 636 536 740 572 860 488 932 544" fill="none" stroke="#b9ffff" stroke-width="4" opacity=".35"/>
+    <path d="M552 612 560 608M568 600 576 596M584 588 592 584M600 576 608 572M616 564 624 560M648 548 656 552M664 556 672 560M680 564 688 568M696 572 704 576M712 580 720 584M756 564 764 560M772 552 780 548M788 540 796 536M804 528 812 524M820 516 828 512M872 500 880 508M888 512 896 520M904 524 912 532" fill="none" stroke="#c7ffff" stroke-width="4" opacity=".7"/>
+    <path d="M696 620H728Q740 620 740 632V716Q740 728 728 728H684Q672 728 672 716V632Q672 620 684 620Z" fill="url(#chartBar)" stroke="#00a4ff" stroke-width="5"/>
+    <path d="M684 624H728Q736 624 736 632V716" fill="none" stroke="#a8ffff" stroke-width="4"/>
+    <path d="M776 564H816Q828 564 828 576V720Q828 732 816 732H772Q760 732 760 720V576Q760 564 776 564Z" fill="url(#chartBar)" stroke="#8e20ff" stroke-width="5"/>
+    <path d="M768 572Q768 568 776 568H812" fill="none" stroke="#ffc8ff" stroke-width="6"/>
+    <path d="M860 524H908Q920 524 920 536V720Q920 732 908 732H860Q848 732 848 720V536Q848 524 860 524Z" fill="url(#goldBar)" stroke="#ff9700" stroke-width="5"/>
+    <path d="M856 536Q856 528 864 528H904" fill="none" stroke="#fffda7" stroke-width="6"/>
+    <path d="M852 544V716Q852 728 864 728H908" fill="none" stroke="#ffd63b" stroke-width="4"/>
+    <path d="M688 732H728M772 736H820M860 736H912" fill="none" stroke="#4c00d9" stroke-width="6" opacity=".65"/>
+  </g>
+
+  <g id="chart-connection">
+    <path d="M448 568 512 536 636 456 740 492 860 404 932 460" fill="none" stroke="#007aff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M448 564 512 532 636 452 740 488 860 400 932 456" fill="none" stroke="#00d4ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g id="chart-markers">
+    <use href="#graphDot" transform="translate(512 540)"/>
+    <use href="#graphDot" transform="translate(636 460)"/>
+    <use href="#graphDot" transform="translate(740 492)"/>
+    <use href="#graphDot" transform="translate(860 408)"/>
+  </g>
+
+  <g id="lower-returning-flap">
+    <path d="M380 504 660 776C688 804 696 836 664 860 648 872 628 880 604 880H468C428 880 404 868 376 844L184 700Z" fill="url(#flapEdge)" stroke="#0056ec" stroke-width="8"/>
+    <path d="M388 512 660 784C684 808 688 832 664 852 648 868 624 872 600 872H468C432 872 408 860 384 840L196 696Z" fill="url(#flap)"/>
+    <path d="M196 696 384 840C408 860 432 872 468 872H600C624 872 648 864 664 852" fill="none" stroke="#00f5f1" stroke-width="6"/>
+    <path d="M392 516 656 780C676 800 684 820 676 836" fill="none" stroke="#b2ffff" stroke-width="6"/>
+    <path d="M188 700 380 844C404 864 428 876 460 880" fill="none" stroke="#0028d0" stroke-width="8"/>
+  </g>
+
+  <g id="diagonal-ribbon">
+    <path d="M124 544 468 232C492 212 516 200 552 200H656C696 200 712 228 680 256L148 732C120 756 112 780 140 812 88 788 64 748 64 692V628C64 592 84 564 124 544Z" fill="url(#diagonal)" stroke="#ff4d9e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M128 540 472 228C496 208 520 200 552 200H656C676 200 688 208 692 220 684 208 672 208 656 208H552C520 208 500 216 476 236L132 548C92 576 72 600 72 636V696C72 736 84 768 108 792 80 772 68 736 68 696V628C68 588 88 560 128 540Z" fill="url(#edgeLight)"/>
+    <path d="M144 724 684 248C700 232 700 220 692 212" fill="none" stroke="#ff8c24" stroke-width="6" stroke-linecap="round"/>
+    <path d="M68 696C68 740 88 780 128 804" fill="none" stroke="#d45aff" stroke-width="6"/>
+    <path d="M484 224C504 212 528 208 552 208H644" fill="none" stroke="#fff8a0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

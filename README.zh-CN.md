@@ -1,5 +1,7 @@
 # ktjs-echarts
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-echarts-logo.svg" width="120" alt="ktjs-echarts"></p>
+
 [`echarts`](https://www.npmjs.com/package/echarts) 生态的 Kotlin/JS wrapper。
 
 [English](README.md) | [简体中文](README.zh-CN.md)

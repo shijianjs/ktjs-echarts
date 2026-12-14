@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg52" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-echarts logo">
-  <title>ktjs-echarts logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg52"
+   sodipodi:docname="ktjs-echarts-logo.png_00001_.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview52"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.55795144"
+     inkscape:cx="696.29715"
+     inkscape:cy="458.82129"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg52" />
   <defs
      id="defs26">
     <linearGradient
@@ -323,7 +353,8 @@
        fill="url(#open-shackle)"
        d="M 84.732673,781.24752 86,339 c 0.240714,-83.99966 67,-158 150,-158 58,-3 107,33 118,85 v 62 L 331.26732,831.45545 155.61755,830.8702 Z"
        id="path50"
-       />
+       sodipodi:nodetypes="cscccccc"
+       style="fill:url(#open-shackle)" />
   </g>
   <g
      id="lower-book">

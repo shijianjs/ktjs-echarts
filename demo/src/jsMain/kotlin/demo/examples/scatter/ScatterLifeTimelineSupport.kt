@@ -17,6 +17,7 @@ import demo.examples.shared.numeric
 import demo.examples.shared.row
 import demo.examples.shared.textAt
 import demo.examples.shared.textOf
+import web.cssom.constants.normal
 
 /** Shape of `life-expectancy.json`: the years, the countries and one table per year. */
 internal external interface LifeTimelineTable {
@@ -123,7 +124,7 @@ internal fun lifeTimelineOption(table: LifeTimelineTable): EChartsOption {
                             top = StringOrDouble(10.0)
                             textStyle =
                                 unsafeJso<TextStyleOption> {
-                                    fontWeight = ZRFontWeight(Normal.normal)
+                                    fontWeight = ZRFontWeight(normal)
                                     fontSize = StringOrDouble(20.0)
                                 }
                         },

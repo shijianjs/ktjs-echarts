@@ -16,6 +16,7 @@ import demo.examples.shared.legendNames
 import demo.examples.shared.richOf
 import demo.examples.shared.toolbox
 import demo.examples.themeriver.days
+import web.cssom.center
 
 internal class BarRichText {
     companion object {

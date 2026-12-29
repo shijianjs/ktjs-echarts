@@ -39,6 +39,9 @@ import web.cssom.Color
 import web.cssom.Display
 import web.cssom.HtmlAttributes
 import web.cssom.None
+import web.cssom.constants.none
+import web.cssom.flex
+import web.cssom.hidden
 import web.cssom.number
 import web.cssom.px
 import web.dom.Node
@@ -235,7 +238,7 @@ internal class OverviewPage : DemoPage() {
 
             className(EXAMPLE_CARD).invoke {
                 color = Color("inherit")
-                textDecorationLine = None.none
+                textDecorationLine = none
             }
         }
     }

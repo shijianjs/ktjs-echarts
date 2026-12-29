@@ -16,6 +16,8 @@ import demo.examples.shared.every
 import demo.examples.shared.percent
 import demo.examples.shared.recordOf
 import demo.examples.sunburst.radius
+import web.cssom.center
+import web.cssom.left
 
 /** The tapered needle of `gauge-clock`, `gauge-multi-title` and the second dial of `gauge-barometer`. */
 internal const val NEEDLE_PATH =

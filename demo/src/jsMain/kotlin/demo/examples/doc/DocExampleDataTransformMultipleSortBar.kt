@@ -13,6 +13,8 @@ import demo.examples.Category
 import demo.examples.chord.column
 import demo.examples.dataset.transform
 import demo.examples.shared.axisLabel
+import web.cssom.left
+import web.cssom.middle
 
 internal class DocExampleDataTransformMultipleSortBar {
     companion object {

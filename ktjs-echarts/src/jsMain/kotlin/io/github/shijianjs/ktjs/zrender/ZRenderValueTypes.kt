@@ -5,6 +5,10 @@ import js.objects.unsafeJso
 import kotlin.js.unsafeCast
 import web.cssom.FontWeight
 import web.cssom.Normal
+import web.cssom.bold
+import web.cssom.bolder
+import web.cssom.constants.normal as cssNormal
+import web.cssom.lighter
 import web.html.HTMLCanvasElement
 import web.html.HTMLImageElement
 import web.html.HTMLVideoElement
@@ -157,7 +161,7 @@ fun ZRFontWeight(value: Double): ZRFontWeight = value.unsafeCast<ZRFontWeight>()
  */
 object ZRFontWeights {
     /** `"normal"`. */
-    inline val normal: ZRFontWeight get() = ZRFontWeight(Normal.normal)
+    inline val normal: ZRFontWeight get() = ZRFontWeight(cssNormal)
 
     /** `"bold"`. */
     inline val bold: ZRFontWeight get() = ZRFontWeight(FontWeight.bold)

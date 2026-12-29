@@ -25,6 +25,9 @@ import demo.examples.shared.recordOf
 import demo.examples.shared.richOf
 import demo.examples.shared.row
 import demo.examples.sunburst.radius
+import web.cssom.center
+import web.cssom.left
+import web.cssom.right
 
 /** The five slices the pie tutorials share. */
 internal fun visitSource(): Array<PieDataItem?> =

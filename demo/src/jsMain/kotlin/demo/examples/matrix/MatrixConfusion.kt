@@ -30,6 +30,7 @@ import demo.examples.shared.recordOf
 import demo.examples.shared.row
 import demo.examples.shared.textAt
 import demo.examples.shared.textOf
+import web.cssom.center
 
 internal class MatrixConfusion {
     companion object {

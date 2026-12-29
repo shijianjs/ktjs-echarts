@@ -11,6 +11,8 @@ import demo.examples.funnel.labels
 import demo.examples.scatter.point
 import demo.examples.shared.axisLabel
 import demo.examples.shared.fixed
+import web.cssom.left
+import web.cssom.right
 
 internal class DocExampleAxisLabelAlignMinMax {
     companion object {

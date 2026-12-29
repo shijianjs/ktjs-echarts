@@ -9,8 +9,12 @@ import io.github.shijianjs.ktjs.vaadin.theme.pageTheme
 import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.js
+import web.cssom.Display
 import web.cssom.MediaQuery
+import web.cssom.block
 import web.cssom.matchMedia
+import web.cssom.pct
+import web.cssom.px
 import web.dom.document
 import web.events.Event
 import web.events.EventType
@@ -52,10 +56,10 @@ class ChartElement : CustomElementAdapter() {
     override fun connectedCallback() {
         // A custom element is `display: inline` by default, which gives the container no box for
         // ECharts to measure. Both declarations are about this element's own box, so they stay here.
-        style.display = "block"
-        style.width = "100%"
-        style.height = height ?: DEFAULT_HEIGHT
-        style.minHeight = "240px"
+        style.display = Display.block
+        style.width = 100.pct
+        style.setProperty("height", height ?: DEFAULT_HEIGHT)
+        style.minHeight = 240.px
         mount()
         watchTheme()
         stopWindowResize =

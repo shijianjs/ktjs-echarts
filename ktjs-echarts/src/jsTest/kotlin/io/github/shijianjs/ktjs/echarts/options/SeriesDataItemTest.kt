@@ -28,6 +28,7 @@ import kotlin.test.assertTrue
 import io.github.shijianjs.ktjs.zrender.ZRColor
 import io.github.shijianjs.ktjs.zrender.ZRFontWeight
 import io.github.shijianjs.ktjs.zrender.ZRShapeProps
+import web.cssom.italic
 
 /**
  * Tests for the data item types of the series options.

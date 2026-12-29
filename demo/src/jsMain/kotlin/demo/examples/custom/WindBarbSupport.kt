@@ -77,6 +77,8 @@ import demo.examples.shared.row
 import demo.examples.shared.textAt
 import demo.examples.shared.textOf
 import demo.examples.themeriver.days
+import web.cssom.bottom
+import web.cssom.center
 
 /** One reading of the `data` table: `[time, windSpeed, direction, waveHeight]`. */
 internal external interface WindReading {

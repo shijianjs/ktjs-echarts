@@ -20,6 +20,8 @@ import web.cssom.TextAlign
 import web.cssom.VerticalAlign
 import io.github.shijianjs.ktjs.zrender.ZRColor
 import demo.examples.Category
+import web.cssom.middle
+import web.cssom.right
 
 internal class TreePolyline {
     companion object {

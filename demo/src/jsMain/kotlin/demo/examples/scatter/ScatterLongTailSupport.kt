@@ -15,6 +15,8 @@ import demo.examples.shared.every
 import demo.examples.shared.numberAt
 import demo.examples.shared.row
 import demo.examples.shared.textAt
+import web.cssom.center
+import web.cssom.right
 
 /**
  * One row of the life-expectancy tables: `[人均 GDP, 期望寿命, 人口, 国家, 年份]`.

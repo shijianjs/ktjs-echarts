@@ -45,6 +45,8 @@ import demo.examples.lines.coordinate
 import demo.examples.scatter.point
 import demo.examples.shared.recordOf
 import demo.examples.sunburst.radius
+import web.cssom.center
+import web.cssom.middle
 
 /** Panel picture of the dial, `ROOT_PATH + '/data/asset/img/custom-gauge-panel.png'` upstream. */
 internal const val PANEL_IMAGE = "data/img/custom-gauge-panel.png"

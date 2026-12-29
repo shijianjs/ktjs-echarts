@@ -28,14 +28,15 @@ import web.dom.document
 import web.html.HTMLCanvasElement
 import web.html.HtmlTagName
 import web.html.HTMLElement
+import web.cssom.px
 
 /**
  * Creates a sized container attached to the document.
  */
 internal fun createContainer(width: Int = 400, height: Int = 300): HTMLElement {
     val container = document.createElement("div")
-    container.style.width = "${width}px"
-    container.style.height = "${height}px"
+    container.style.width = width.toDouble().px
+    container.style.height = height.toDouble().px
     document.body.appendChild(container)
     return container
 }

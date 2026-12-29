@@ -28,6 +28,11 @@ import demo.examples.shared.doubleRow
 import demo.examples.shared.every
 import demo.examples.shared.recordOf
 import demo.examples.shared.row
+import web.cssom.bottom
+import web.cssom.left
+import web.cssom.middle
+import web.cssom.right
+import web.cssom.top
 
 /** Close of the previous day, the value every price is compared with. */
 internal const val LAST_CLOSE = 50.0

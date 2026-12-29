@@ -13,6 +13,11 @@ import io.github.shijianjs.ktjs.zrender.ZRColor
 import demo.examples.Category
 import demo.examples.gauge.center
 import demo.examples.shared.recordOf
+import web.cssom.bottom
+import web.cssom.center
+import web.cssom.middle
+import web.cssom.right
+import web.cssom.top
 
 internal class DocExampleTextFregmentAlign {
     companion object {

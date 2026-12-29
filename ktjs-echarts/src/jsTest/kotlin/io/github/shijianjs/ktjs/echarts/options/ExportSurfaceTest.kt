@@ -27,6 +27,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import web.cssom.VerticalAlign
+import web.cssom.middle
 import web.html.HTMLElement
 import io.github.shijianjs.ktjs.zrender.ZRColor
 

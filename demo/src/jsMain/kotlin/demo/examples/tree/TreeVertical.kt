@@ -18,6 +18,9 @@ import js.objects.unsafeJso
 import web.cssom.TextAlign
 import web.cssom.VerticalAlign
 import demo.examples.Category
+import web.cssom.left
+import web.cssom.middle
+import web.cssom.right
 
 internal class TreeVertical {
     companion object {

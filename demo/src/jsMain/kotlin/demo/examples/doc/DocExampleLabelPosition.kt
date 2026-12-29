@@ -10,6 +10,8 @@ import web.cssom.VerticalAlign
 import io.github.shijianjs.ktjs.zrender.ZRColor
 import demo.examples.Category
 import demo.examples.gauge.center
+import web.cssom.center
+import web.cssom.middle
 
 internal class DocExampleLabelPosition {
     companion object {

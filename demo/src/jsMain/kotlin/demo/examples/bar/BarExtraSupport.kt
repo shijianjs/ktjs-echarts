@@ -22,6 +22,8 @@ import demo.examples.shared.legendNames
 import demo.examples.shared.recordOf
 import demo.examples.shared.row
 import demo.examples.shared.toolbox
+import web.cssom.left
+import web.cssom.middle
 
 /** The rotated labels shared by the four series of `bar-label-rotation`. */
 internal fun rotatedLabels(): LabelOption = unsafeJso {

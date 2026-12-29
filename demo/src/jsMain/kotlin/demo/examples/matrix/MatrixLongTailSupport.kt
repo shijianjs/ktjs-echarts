@@ -24,6 +24,8 @@ import demo.examples.shared.recordOf
 import demo.examples.shared.textAt
 import demo.examples.shared.textOf
 import demo.examples.tree.leaves
+import web.cssom.center
+import web.cssom.middle
 
 /** One cell of `matrix-periodic-table`. */
 internal fun PeriodicElement.dataItem(): OptionDataItem =

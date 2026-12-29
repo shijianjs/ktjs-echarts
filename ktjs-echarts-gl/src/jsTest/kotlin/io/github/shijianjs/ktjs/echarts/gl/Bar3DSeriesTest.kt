@@ -46,8 +46,8 @@ class Bar3DSeriesTest {
                 val canvases = container.querySelectorAll("canvas")
                 assertEquals(1, canvases.length)
                 val canvas = canvases.item(0).unsafeCast<HTMLCanvasElement>()
-                assertEquals("400px", canvas.style.width)
-                assertEquals("300px", canvas.style.height)
+                assertEquals("400px", canvas.style.getPropertyValue("width"))
+                assertEquals("300px", canvas.style.getPropertyValue("height"))
                 assertTrue(canvas.width > 0 && canvas.height > 0, "${canvas.width}x${canvas.height}")
             } finally {
                 destroyChart(chart, container)

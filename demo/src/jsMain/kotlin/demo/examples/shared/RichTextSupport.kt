@@ -13,6 +13,9 @@ import io.github.shijianjs.ktjs.zrender.PatternObject
 import demo.examples.gauge.center
 import demo.examples.gl.square
 import demo.examples.matrix.cell
+import web.cssom.center
+import web.cssom.left
+import web.cssom.right
 
 /** Edge of the square weather icons, the 128px files of the examples site. */
 internal const val ICON_SIZE = 128.0

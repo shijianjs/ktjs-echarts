@@ -26,6 +26,7 @@ import demo.examples.Category
 import demo.examples.gauge.center
 import demo.examples.shared.recordOf
 import demo.examples.sunburst.radius
+import web.cssom.center
 
 internal class PieNest {
     companion object {

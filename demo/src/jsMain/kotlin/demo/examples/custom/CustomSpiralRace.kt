@@ -18,6 +18,8 @@ import demo.examples.scatter.point
 import demo.examples.shared.axisLabel
 import demo.examples.shared.every
 import demo.examples.shared.percent
+import web.cssom.center
+import web.cssom.middle
 
 internal class CustomSpiralRace {
     companion object {

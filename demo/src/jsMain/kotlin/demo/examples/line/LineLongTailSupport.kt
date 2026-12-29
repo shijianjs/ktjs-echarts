@@ -31,6 +31,7 @@ import demo.examples.shared.Lcg
 import demo.examples.shared.every
 import demo.examples.shared.textOf
 import demo.examples.shared.valueText
+import web.cssom.constants.normal
 
 /** Columns of `line-gradient`: the date and the value of one day. */
 internal val LINE_GRADIENT_DATA =
@@ -435,7 +436,7 @@ internal fun easingCell(easing: Easing, index: Int, columns: Int, rows: Int): Ea
                 textStyle =
                     unsafeJso<LabelOption> {
                         fontSize = StringOrDouble(12.0)
-                        fontWeight = ZRFontWeight(Normal.normal)
+                        fontWeight = ZRFontWeight(normal)
                     }
             },
     )

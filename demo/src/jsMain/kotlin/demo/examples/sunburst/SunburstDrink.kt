@@ -19,6 +19,8 @@ import kotlin.js.js
 import web.cssom.TextAlign
 import demo.examples.Category
 import demo.examples.gauge.center
+import web.cssom.center
+import web.cssom.right
 
 internal class SunburstDrink {
     companion object {

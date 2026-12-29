@@ -37,6 +37,9 @@ import demo.examples.shared.fixed
 import demo.examples.shared.numberAt
 import demo.examples.shared.row
 import demo.examples.shared.valueText
+import web.cssom.center
+import web.cssom.left
+import web.cssom.middle
 
 /**
  * A reproducible replacement for `Math.random()`: a linear congruential sequence returning values

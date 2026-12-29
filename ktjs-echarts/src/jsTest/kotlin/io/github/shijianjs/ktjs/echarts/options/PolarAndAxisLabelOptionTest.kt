@@ -10,6 +10,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import web.cssom.TextAlign
+import web.cssom.bottom
+import web.cssom.left
+import web.cssom.right
+import web.cssom.top
 
 /**
  * Tests for the angle-axis fields of the polar coordinate system and the end-label alignment of an

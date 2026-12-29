@@ -8,6 +8,8 @@ import js.objects.unsafeJso
 import web.cssom.TextAlign
 import demo.examples.Category
 import demo.examples.sunburst.radius
+import web.cssom.left
+import web.cssom.right
 
 internal class DocExampleSunburstLabelAlign {
     companion object {

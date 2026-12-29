@@ -8,6 +8,9 @@ import js.objects.unsafeJso
 import web.cssom.TextAlign
 import web.cssom.VerticalAlign
 import demo.examples.shared.every
+import web.cssom.left
+import web.cssom.middle
+import web.cssom.right
 
 /** Collapses every second child of [root], the preparation `tree-basic` and `tree-orient-*` do. */
 internal fun collapseEverySecondChild(root: TreeSeriesNodeItemOption) {

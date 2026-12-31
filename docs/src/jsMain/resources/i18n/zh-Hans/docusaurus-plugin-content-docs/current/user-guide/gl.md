@@ -11,7 +11,7 @@ sidebar_position: 8
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-echarts-gl:2.1.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-echarts-gl:2.1.0-kt.11")
 }
 ```
 

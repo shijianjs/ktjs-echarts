@@ -29,14 +29,15 @@ After adding or upgrading an npm dependency, refresh the shared lock file **befo
 
 ```bash
 ./gradlew kotlinUpgradePackageLock
+./gradlew kotlinWasmUpgradePackageLock   # Wasm lock file under kotlin-js-store/wasm/
 ```
 
 ## Documenting
 
 ```mermaid
 flowchart LR
-    en["docs/src/jsMain/resources/docs/*.md"] --> build[":docs:docusaurusBuild"]
-    zh["…/resources/i18n/zh-Hans/…/current/*.md"] --> build
+    en["docs/src/jsMain/resources/docs/**/*.md"] --> build[":docs:docusaurusBuild"]
+    zh["…/resources/i18n/zh-Hans/…/current/**/*.md"] --> build
     cfg["Config.kt (navbar, sidebars, mermaid)"] --> build
     build --> out["build/js/docusaurus/docs/build"]
 ```

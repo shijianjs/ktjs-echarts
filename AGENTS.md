@@ -179,7 +179,7 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
   指到国内镜像：设环境变量 `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/`
   （**就用这个地址**；`https://cdn.npmmirror.com/binaries/playwright` 看似可用、实测会直接报错，别用）。
   先 `./gradlew --stop` 让新 daemon 继承变量，再跑安装任务，实测 20 多秒装完。
-  `kotlinInstallPlaywrightBrowsers` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
+  `kotlinInstallPlaywrightChromium` 是 `DefaultTask`、内部用 `ExecOperations` 起 node，任务本身不接受
   `environment` 配置，所以只能靠环境变量注入，不能用 `init.d` 脚本改任务。**只在本机生效，不要提交到仓库，
   也不要写进工作流——CI 走官方源。**
 - 大文件或网络盘上 Gradle 的文件监听可能漏掉改动，`compileTestKotlinJs` 会误报 UP-TO-DATE；本机加
@@ -572,7 +572,7 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   ——整套走一遍要 20 多分钟，而且 WebGL 相关的用例在 GitHub 的免 GPU runner 上不稳定（`the 3d pages paint
   through the webgl layer`、两个全目录 sweep 会整片染红），所以它定位成改完 demo 后本地自己核对的工具，CI
   只跑 `build` 与 `pagesSite`。`jvmTest` 本身被禁用，避免 `build` / `check` 依赖浏览器。Playwright 与
-  Chromium 复用第一个 wrapper 模块的 `kotlinInstallPlaywrightBrowsers`，因此
+  Chromium 复用第一个 wrapper 模块的 `kotlinInstallPlaywrightChromium`，因此
   `com.microsoft.playwright:playwright` 的版本必须与 KGP 安装的 npm `playwright` 一致（当前都是
   1.61.0），升级 KGP 后若浏览器版本不匹配，重新跑安装任务。
 - `./gradlew pagesSite` 把三份产物组装到 `build/pages`：文档站（`:docs:docusaurusBuild` 的

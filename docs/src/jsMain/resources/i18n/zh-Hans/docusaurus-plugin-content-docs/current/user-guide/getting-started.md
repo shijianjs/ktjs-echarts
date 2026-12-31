@@ -1,23 +1,23 @@
 ---
-title: Getting started
+title: 快速开始
 sidebar_position: 2
 ---
 
-# Getting started
+# 快速开始
 
-## Install
+## 安装
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.13")
 }
 ```
 
-Replace the version with the one you need (`{upstream version}-kt.{revision}`).
+版本号换成你需要的那一个（`{上游版本}-kt.{修订号}`）。
 
-## A first chart
+## 第一张图
 
-The full bundle registers every chart and component, so it needs no installers:
+完整包已经注册了全部图表与组件，不需要再装 installer：
 
 ```kotlin
 import io.github.shijianjs.ktjs.echarts.AxisTypes
@@ -45,12 +45,11 @@ chart.setOption(
 )
 ```
 
-The container has no intrinsic size, so give the element one (`style.width` / `style.height`) or let the
-chart resize to the element's box.
+容器本身没有固有尺寸，所以要给它一个（`style.width` / `style.height`），或者让图表跟随元素的盒子。
 
-## Resize
+## 尺寸变化
 
-ECharts does not observe its container: forward resize events yourself.
+ECharts 不监听容器，尺寸要自己转发：
 
 ```kotlin
 import web.events.EventHandler
@@ -61,25 +60,24 @@ window.onresize = EventHandler { chart.resize() }
 
 ```mermaid
 sequenceDiagram
-    participant App
+    participant App as 应用
     participant Chart as EChartsInstance
-    participant Canvas as zrender canvas
+    participant Canvas as zrender 画布
     App->>Chart: init(element)
     App->>Chart: setOption(option)
-    Chart->>Canvas: render
+    Chart->>Canvas: 渲染
     App->>Chart: resize()
-    Chart->>Canvas: re-layout + repaint
+    Chart->>Canvas: 重新布局并重绘
 ```
 
-## Demo and tests
+## 演示与测试
 
 ```bash
-# Per-module browser tests
+# 模块级浏览器测试
 ./gradlew :ktjs-echarts:jsBrowserTest
 
-# End-to-end suite for the bundled demo (Playwright; needs node on PATH)
+# 自带演示页的 e2e（Playwright，需要 node 在 PATH 上）
 ./gradlew :demo:e2eTest
 ```
 
-The demo is the reference for how a page wires the wrapper: it loads the examples from `demo/` and runs them
-against the published modules.
+演示页是「页面怎么接这套封装」的参照：示例来自 `demo/`，跑的是已发布的模块。

@@ -19,8 +19,8 @@ Kotlin Multiplatform 选项模型。终端应用打包时本来就会摇树，�
 
 | 模块 | npm 包 | wrapper 版本 | Maven Central |
 | --- | --- | --- | --- |
-| [ktjs-echarts](ktjs-echarts/README.zh-CN.md) | `echarts` | `6.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts) |
-| [ktjs-echarts-gl](ktjs-echarts-gl/README.zh-CN.md) | `echarts-gl` | `2.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts-gl?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts-gl) |
+| [ktjs-echarts](ktjs-echarts/README.zh-CN.md) | `echarts` | `6.1.0-kt.13` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts) |
+| [ktjs-echarts-gl](ktjs-echarts-gl/README.zh-CN.md) | `echarts-gl` | `2.1.0-kt.11` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts-gl?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts-gl) |
 | [kmp-echarts-json](kmp-echarts-json/README.zh-CN.md) | `echarts` 选项结构 | `6.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/kmp-echarts-json?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/kmp-echarts-json) |
 
 ## 版本约定
@@ -72,7 +72,7 @@ Kotlin Multiplatform 选项模型。终端应用打包时本来就会摇树，�
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.133")
 }
 ```
 

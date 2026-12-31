@@ -9,7 +9,7 @@ package demo
  */
 internal object Site {
     /** The Kotlin toolchain this bundle is compiled with; shown next to the title. */
-    const val VERSION: String = "Kotlin/JS 2.4.21"
+    const val VERSION: String = "Kotlin/JS 2.5.0"
 
     /** The documentation site. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-echarts/"

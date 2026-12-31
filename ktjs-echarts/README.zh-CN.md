@@ -13,7 +13,7 @@ wrapper 覆盖 npm 包的完整公开接口：模块级 API（`init`、`use`、`
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.13")
 }
 ```
 

@@ -21,8 +21,8 @@ packages into one module is cheaper than one module per package.
 
 | Module | npm package | Wrapper version | Maven Central |
 | --- | --- | --- | --- |
-| [ktjs-echarts](ktjs-echarts/README.md) | `echarts` | `6.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts) |
-| [ktjs-echarts-gl](ktjs-echarts-gl/README.md) | `echarts-gl` | `2.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts-gl?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts-gl) |
+| [ktjs-echarts](ktjs-echarts/README.md) | `echarts` | `6.1.0-kt.13` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts) |
+| [ktjs-echarts-gl](ktjs-echarts-gl/README.md) | `echarts-gl` | `2.1.0-kt.11` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-echarts-gl?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-echarts-gl) |
 | [kmp-echarts-json](kmp-echarts-json/README.md) | `echarts` option schema | `6.1.0-kt.1` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/kmp-echarts-json?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/kmp-echarts-json) |
 
 ## Versioning
@@ -76,7 +76,7 @@ with the one you need (`{upstream version}-kt.{revision}`):
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-echarts:6.1.0-kt.133")
 }
 ```
 

@@ -27,14 +27,15 @@ sidebar_position: 10
 
 ```bash
 ./gradlew kotlinUpgradePackageLock
+./gradlew kotlinWasmUpgradePackageLock   # Wasm lock file under kotlin-js-store/wasm/
 ```
 
 ## 写文档
 
 ```mermaid
 flowchart LR
-    en["docs/src/jsMain/resources/docs/*.md"] --> build[":docs:docusaurusBuild"]
-    zh["…/resources/i18n/zh-Hans/…/current/*.md"] --> build
+    en["docs/src/jsMain/resources/docs/**/*.md"] --> build[":docs:docusaurusBuild"]
+    zh["…/resources/i18n/zh-Hans/…/current/**/*.md"] --> build
     cfg["Config.kt（导航、侧边栏、mermaid）"] --> build
     build --> out["build/js/docusaurus/docs/build"]
 ```
